@@ -1,0 +1,34 @@
+Kategori,Kalem,Deger
+Genel,Ham_Satir_Sayisi,9357
+Genel,Ham_Sutun_Sayisi,15
+Genel,Tarih_Baslangic,2004-03-10 18:00:00
+Genel,Tarih_Bitis,2005-04-04 14:00:00
+Temizlik,Atilan_Yuksek_Eksik_Sutunlar,NMHC(GT)
+Temizlik,Hedef_Eksik_Atilan_Satir,1683
+Temizlik,Gecerli_Hedef_Satir_Sayisi,7674
+Eksik_Orani_Pct,CO(GT),17.9865
+Eksik_Orani_Pct,PT08.S1(CO),3.9115
+Eksik_Orani_Pct,NMHC(GT),90.2319
+Eksik_Orani_Pct,C6H6(GT),3.9115
+Eksik_Orani_Pct,PT08.S2(NMHC),3.9115
+Eksik_Orani_Pct,NOx(GT),17.5163
+Eksik_Orani_Pct,PT08.S3(NOx),3.9115
+Eksik_Orani_Pct,NO2(GT),17.5484
+Eksik_Orani_Pct,PT08.S4(NO2),3.9115
+Eksik_Orani_Pct,PT08.S5(O3),3.9115
+Eksik_Orani_Pct,T,3.9115
+Eksik_Orani_Pct,RH,3.9115
+Eksik_Orani_Pct,AH,3.9115
+Hedef_CO_GT_Istatistik,mean,2.1527
+Hedef_CO_GT_Istatistik,std,1.4533
+Hedef_CO_GT_Istatistik,min,0.1
+Hedef_CO_GT_Istatistik,q25,1.1
+Hedef_CO_GT_Istatistik,median,1.8
+Hedef_CO_GT_Istatistik,q75,2.9
+Hedef_CO_GT_Istatistik,max,11.9
+Bolme_Boyutu,train,5317
+Bolme_Boyutu,val,1159
+Bolme_Boyutu,test,1198
+Bolme_Tarih_Araligi,train,2004-03-10 18:00:00 -> 2005-04-04 14:00:00
+Bolme_Tarih_Araligi,val,2004-03-15 00:00:00 -> 2005-03-27 23:00:00
+Bolme_Tarih_Araligi,test,2004-03-13 00:00:00 -> 2005-04-01 23:00:00

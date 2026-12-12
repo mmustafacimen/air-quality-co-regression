@@ -1,0 +1,7 @@
+Model,GunBazli_Test_RMSE,GunBazli_Test_R2,Kronolojik_Test_RMSE,Kronolojik_Test_R2,RMSE_Farki_Krono_Eksi_Gun
+XGBoost_Opt,0.5227,0.8752,0.5036,0.8597,-0.0191
+CatBoost_Opt,0.5472,0.8633,0.543,0.8369,-0.0042
+RandomForest_Opt,0.5473,0.8632,0.4919,0.8661,-0.0554
+OLS_Tam_17_Oznitelik,0.5832,0.8447,0.5288,0.8453,-0.0544
+Ridge_Regresyon_Opt,0.5832,0.8447,0.5288,0.8453,-0.0544
+Lasso_Regresyon_Opt,0.5833,0.8447,0.5277,0.846,-0.0556

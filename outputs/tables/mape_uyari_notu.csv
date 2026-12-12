@@ -1,0 +1,10 @@
+Model,Hedef_Min,Gozlem_lt_0.5_Sayisi,Gozlem_lt_1.0_Sayisi,MAPE_Genel_Pct,lt_0.5_MAPE_Payi_Pct,Not
+OLS_Tam_17_Oznitelik,0.1,56,240,32.8263,50.6,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+OLS_VIF_Indirgenmis_13,0.1,56,240,32.1355,47.65,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+Ridge_Regresyon_Opt,0.1,56,240,32.8262,50.6,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+Lasso_Regresyon_Opt,0.1,56,240,32.7859,50.52,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+RandomForest_Opt,0.1,56,240,28.1982,49.26,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+XGBoost_Opt,0.1,56,240,27.3502,48.51,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+CatBoost_Opt,0.1,56,240,29.252,49.54,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+PyTorch_ANN_Opt_seed42,0.1,56,240,29.6826,49.34,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.
+PyTorch_ANN_Opt_5seed_Ort,0.1,56,240,29.0801,50.27,CO(GT) < 0.5 mg/m3 degerlerinde kucuk mutlak hatalar yuzde hatayi orantisiz sisirir.

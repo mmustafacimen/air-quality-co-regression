@@ -1,0 +1,568 @@
+{
+  "random_state": 42,
+  "veri_ozeti": {
+    "raw_rows": 9357,
+    "raw_cols": 15,
+    "dropped_high_missing_cols": [
+      "NMHC(GT)"
+    ],
+    "missing_rates_raw_pct": {
+      "CO(GT)": 17.9865,
+      "PT08.S1(CO)": 3.9115,
+      "NMHC(GT)": 90.2319,
+      "C6H6(GT)": 3.9115,
+      "PT08.S2(NMHC)": 3.9115,
+      "NOx(GT)": 17.5163,
+      "PT08.S3(NOx)": 3.9115,
+      "NO2(GT)": 17.5484,
+      "PT08.S4(NO2)": 3.9115,
+      "PT08.S5(O3)": 3.9115,
+      "T": 3.9115,
+      "RH": 3.9115,
+      "AH": 3.9115
+    },
+    "rows_with_valid_target": 7674,
+    "rows_dropped_missing_target": 1683,
+    "date_start": "2004-03-10 18:00:00",
+    "date_end": "2005-04-04 14:00:00",
+    "target_stats": {
+      "mean": 2.1527,
+      "std": 1.4533,
+      "min": 0.1,
+      "q25": 1.1,
+      "median": 1.8,
+      "q75": 2.9,
+      "max": 11.9
+    },
+    "split_strategy": "Gun_Bazli_GroupShuffleSplit",
+    "split_sizes": {
+      "train": 5317,
+      "val": 1159,
+      "test": 1198
+    },
+    "unique_days": {
+      "train": 248,
+      "val": 53,
+      "test": 54
+    },
+    "split_ranges": {
+      "train": "2004-03-10 18:00:00 -> 2005-04-04 14:00:00",
+      "val": "2004-03-15 00:00:00 -> 2005-03-27 23:00:00",
+      "test": "2004-03-13 00:00:00 -> 2005-04-01 23:00:00"
+    }
+  },
+  "on_isleme": {
+    "selected_imputer": "ML_RegLearner (ExtraTrees)",
+    "ablation_decision": {
+      "selected_variant": "a_Ham_RobustScaler",
+      "selected_winsor": "none",
+      "selected_transform": "none",
+      "best_mean_cv_rmse": 0.4349,
+      "best_mean_cv_r2": 0.9023,
+      "baseline_ham_rmse": 0.4349
+    },
+    "vif_total_features": 17,
+    "vif_dropped_count": 4,
+    "vif_remaining_count": 13,
+    "vif_dropped_features": [
+      "PT08.S2(NMHC)",
+      "PT08.S4(NO2)",
+      "T",
+      "PT08.S1(CO)"
+    ]
+  },
+  "modeller": {
+    "best_params_ml": {
+      "Ridge": {
+        "alpha": 0.001
+      },
+      "Lasso": {
+        "alpha": 0.0001,
+        "nonzero_features": 17
+      },
+      "RandomForest": {
+        "n_estimators": 350,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "max_depth": 12
+      },
+      "XGBoost": {
+        "subsample": 0.7,
+        "reg_lambda": 20.0,
+        "reg_alpha": 0.2,
+        "n_estimators": 700,
+        "min_child_weight": 3,
+        "max_depth": 8,
+        "learning_rate": 0.02,
+        "colsample_bytree": 0.6
+      },
+      "CatBoost": {
+        "iterations": 900,
+        "depth": 6,
+        "learning_rate": 0.02756640493421708,
+        "l2_leaf_reg": 7.564474603771274,
+        "subsample": 0.8919910564898357
+      }
+    },
+    "ml_diagnostics": {
+      "condition_number_full": 29.4,
+      "condition_number_vif_reduced": 8.32,
+      "ols_full_max_abs_coef": 1.0727,
+      "ridge_max_abs_coef": 1.0726,
+      "rf_best_cv_rmse": 0.4337,
+      "xgb_best_cv_rmse": 0.432,
+      "catboost_best_cv_rmse": 0.427,
+      "catboost_backend": "CatBoostRegressor"
+    },
+    "best_config_ann": {
+      "architecture_name": "D3_UcKat_[128,64,32]",
+      "hidden_dims": [
+        128,
+        64,
+        32
+      ],
+      "total_neurons": 224,
+      "n_params": 13121,
+      "selection_rule": "1-SE",
+      "activation": "SiLU",
+      "dropout": 0.05,
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "hp_selection_reason": "En dusuk 3-tohum ortalama Val_RMSE secildi.",
+      "test_rmse_5seed_mean": 0.5616,
+      "test_rmse_5seed_std": 0.0187,
+      "test_r2_5seed_mean": 0.8559,
+      "test_r2_5seed_std": 0.0095
+    },
+    "test_metrics": [
+      {
+        "Model": "XGBoost_Opt",
+        "Split": "Test",
+        "RMSE": 0.5227,
+        "MAE": 0.2997,
+        "MAPE_pct": 27.3502,
+        "R2": 0.8752,
+        "Adjusted_R2": 0.8735,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.1099,
+        "Val_Test_RMSE_Farki": 0.1168
+      },
+      {
+        "Model": "CatBoost_Opt",
+        "Split": "Test",
+        "RMSE": 0.5472,
+        "MAE": 0.3124,
+        "MAPE_pct": 29.252,
+        "R2": 0.8633,
+        "Adjusted_R2": 0.8613,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.1062,
+        "Val_Test_RMSE_Farki": 0.1689
+      },
+      {
+        "Model": "RandomForest_Opt",
+        "Split": "Test",
+        "RMSE": 0.5473,
+        "MAE": 0.3086,
+        "MAPE_pct": 28.1982,
+        "R2": 0.8632,
+        "Adjusted_R2": 0.8613,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.1225,
+        "Val_Test_RMSE_Farki": 0.1626
+      },
+      {
+        "Model": "PyTorch_ANN_Opt_5seed_Ort",
+        "Split": "Test",
+        "RMSE": 0.5616,
+        "MAE": 0.3189,
+        "MAPE_pct": 29.5107,
+        "R2": 0.8559,
+        "Adjusted_R2": 0.8538,
+        "RMSE_Std": 0.0187,
+        "MAE_Std": 0.0065,
+        "MAPE_Std": 0.6349,
+        "R2_Std": 0.0095,
+        "Adjusted_R2_Std": 0.0097,
+        "Train_Test_R2_Farki": 0.0959,
+        "Val_Test_RMSE_Farki": 0.1892
+      },
+      {
+        "Model": "PyTorch_ANN_Opt_seed42",
+        "Split": "Test",
+        "RMSE": 0.5785,
+        "MAE": 0.3257,
+        "MAPE_pct": 29.6826,
+        "R2": 0.8472,
+        "Adjusted_R2": 0.845,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.0974,
+        "Val_Test_RMSE_Farki": 0.2076
+      },
+      {
+        "Model": "Ridge_Regresyon_Opt",
+        "Split": "Test",
+        "RMSE": 0.5832,
+        "MAE": 0.342,
+        "MAPE_pct": 32.8262,
+        "R2": 0.8447,
+        "Adjusted_R2": 0.8425,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.0682,
+        "Val_Test_RMSE_Farki": 0.1426
+      },
+      {
+        "Model": "OLS_Tam_17_Oznitelik",
+        "Split": "Test",
+        "RMSE": 0.5832,
+        "MAE": 0.342,
+        "MAPE_pct": 32.8263,
+        "R2": 0.8447,
+        "Adjusted_R2": 0.8425,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.0682,
+        "Val_Test_RMSE_Farki": 0.1426
+      },
+      {
+        "Model": "Lasso_Regresyon_Opt",
+        "Split": "Test",
+        "RMSE": 0.5833,
+        "MAE": 0.342,
+        "MAPE_pct": 32.7859,
+        "R2": 0.8447,
+        "Adjusted_R2": 0.8424,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.0682,
+        "Val_Test_RMSE_Farki": 0.1423
+      },
+      {
+        "Model": "OLS_VIF_Indirgenmis_13",
+        "Split": "Test",
+        "RMSE": 0.6176,
+        "MAE": 0.3539,
+        "MAPE_pct": 32.1355,
+        "R2": 0.8258,
+        "Adjusted_R2": 0.8239,
+        "RMSE_Std": NaN,
+        "MAE_Std": NaN,
+        "MAPE_Std": NaN,
+        "R2_Std": NaN,
+        "Adjusted_R2_Std": NaN,
+        "Train_Test_R2_Farki": 0.0775,
+        "Val_Test_RMSE_Farki": 0.1357
+      }
+    ],
+    "bootstrap_test_ci": [
+      {
+        "Model": "XGBoost_Opt",
+        "Test_RMSE": 0.5227,
+        "CI_95_Alt": 0.4782,
+        "CI_95_Ust": 0.573,
+        "Boot_Std": 0.0236,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      },
+      {
+        "Model": "CatBoost_Opt",
+        "Test_RMSE": 0.5472,
+        "CI_95_Alt": 0.5005,
+        "CI_95_Ust": 0.6011,
+        "Boot_Std": 0.0251,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      },
+      {
+        "Model": "RandomForest_Opt",
+        "Test_RMSE": 0.5473,
+        "CI_95_Alt": 0.4898,
+        "CI_95_Ust": 0.6147,
+        "Boot_Std": 0.0325,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      },
+      {
+        "Model": "PyTorch_ANN_Opt_5seed_Ort",
+        "Test_RMSE": 0.5545,
+        "CI_95_Alt": 0.5004,
+        "CI_95_Ust": 0.6143,
+        "Boot_Std": 0.0301,
+        "Not": "5 tohumun ortalama tahmini (ensemble) uzerinden hesaplanan RMSE; model_comparison_metrics.csv'deki 5 ayri tohum RMSE ortalamasindan matematiksel olarak farklidir."
+      },
+      {
+        "Model": "PyTorch_ANN_Opt_seed42",
+        "Test_RMSE": 0.5785,
+        "CI_95_Alt": 0.5192,
+        "CI_95_Ust": 0.6427,
+        "Boot_Std": 0.0327,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      },
+      {
+        "Model": "Ridge_Regresyon_Opt",
+        "Test_RMSE": 0.5832,
+        "CI_95_Alt": 0.5282,
+        "CI_95_Ust": 0.6432,
+        "Boot_Std": 0.0301,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      },
+      {
+        "Model": "OLS_Tam_17_Oznitelik",
+        "Test_RMSE": 0.5832,
+        "CI_95_Alt": 0.5282,
+        "CI_95_Ust": 0.6432,
+        "Boot_Std": 0.0301,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      },
+      {
+        "Model": "Lasso_Regresyon_Opt",
+        "Test_RMSE": 0.5833,
+        "CI_95_Alt": 0.5282,
+        "CI_95_Ust": 0.6436,
+        "Boot_Std": 0.0302,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      },
+      {
+        "Model": "OLS_VIF_Indirgenmis_13",
+        "Test_RMSE": 0.6176,
+        "CI_95_Alt": 0.5368,
+        "CI_95_Ust": 0.7094,
+        "Boot_Std": 0.0468,
+        "Not": "Tek model tahmini uzerinden bootstrap."
+      }
+    ],
+    "bootstrap_top2_diff_ci": {
+      "model_1": "XGBoost_Opt",
+      "model_2": "CatBoost_Opt",
+      "mean_diff_rmse": -0.0246,
+      "ci_95_lower": -0.0358,
+      "ci_95_upper": -0.0135
+    },
+    "chronological_vs_day_grouped": [
+      {
+        "Model": "XGBoost_Opt",
+        "GunBazli_Test_RMSE": 0.5227,
+        "GunBazli_Test_R2": 0.8752,
+        "Kronolojik_Test_RMSE": 0.5036,
+        "Kronolojik_Test_R2": 0.8597,
+        "RMSE_Farki_Krono_Eksi_Gun": -0.0191
+      },
+      {
+        "Model": "CatBoost_Opt",
+        "GunBazli_Test_RMSE": 0.5472,
+        "GunBazli_Test_R2": 0.8633,
+        "Kronolojik_Test_RMSE": 0.543,
+        "Kronolojik_Test_R2": 0.8369,
+        "RMSE_Farki_Krono_Eksi_Gun": -0.0042
+      },
+      {
+        "Model": "RandomForest_Opt",
+        "GunBazli_Test_RMSE": 0.5473,
+        "GunBazli_Test_R2": 0.8632,
+        "Kronolojik_Test_RMSE": 0.4919,
+        "Kronolojik_Test_R2": 0.8661,
+        "RMSE_Farki_Krono_Eksi_Gun": -0.0554
+      },
+      {
+        "Model": "OLS_Tam_17_Oznitelik",
+        "GunBazli_Test_RMSE": 0.5832,
+        "GunBazli_Test_R2": 0.8447,
+        "Kronolojik_Test_RMSE": 0.5288,
+        "Kronolojik_Test_R2": 0.8453,
+        "RMSE_Farki_Krono_Eksi_Gun": -0.0544
+      },
+      {
+        "Model": "Ridge_Regresyon_Opt",
+        "GunBazli_Test_RMSE": 0.5832,
+        "GunBazli_Test_R2": 0.8447,
+        "Kronolojik_Test_RMSE": 0.5288,
+        "Kronolojik_Test_R2": 0.8453,
+        "RMSE_Farki_Krono_Eksi_Gun": -0.0544
+      },
+      {
+        "Model": "Lasso_Regresyon_Opt",
+        "GunBazli_Test_RMSE": 0.5833,
+        "GunBazli_Test_R2": 0.8447,
+        "Kronolojik_Test_RMSE": 0.5277,
+        "Kronolojik_Test_R2": 0.846,
+        "RMSE_Farki_Krono_Eksi_Gun": -0.0556
+      }
+    ],
+    "mape_warning": {
+      "target_min_test": 0.1,
+      "count_lt_0_5": 56,
+      "count_lt_1_0": 240
+    }
+  },
+  "hata_analizi": {
+    "primary_model": "XGBoost_Opt",
+    "test_row_count": 1198,
+    "worst_10_max_abs_error": 3.422,
+    "worst_10_imputed_count": 3,
+    "worst_hour": 20,
+    "worst_hour_mae": 0.4215,
+    "best_hour": 5,
+    "best_hour_mae": 0.1179,
+    "quantile_mae": {
+      "Dusuk_Kantil (Q1)": 0.2298,
+      "Orta_Kantil (Q2)": 0.2031,
+      "Yuksek_Kantil (Q3)": 0.4778
+    }
+  },
+  "aciklanabilirlik": {
+    "top5_intersections": {
+      "top5_per_method": {
+        "XGBoost_SHAP": [
+          "C6H6(GT)",
+          "NO2(GT)",
+          "NOx(GT)",
+          "PT08.S1(CO)",
+          "PT08.S2(NMHC)"
+        ],
+        "RandomForest_SHAP": [
+          "C6H6(GT)",
+          "NO2(GT)",
+          "NOx(GT)",
+          "PT08.S1(CO)",
+          "PT08.S2(NMHC)"
+        ],
+        "CatBoost_SHAP": [
+          "C6H6(GT)",
+          "NO2(GT)",
+          "NOx(GT)",
+          "PT08.S1(CO)",
+          "PT08.S2(NMHC)"
+        ],
+        "Ridge_SHAP": [
+          "C6H6(GT)",
+          "NOx(GT)",
+          "PT08.S2(NMHC)",
+          "PT08.S4(NO2)",
+          "T"
+        ],
+        "ANN_SHAP": [
+          "C6H6(GT)",
+          "NOx(GT)",
+          "PT08.S2(NMHC)",
+          "PT08.S4(NO2)",
+          "T"
+        ],
+        "Ridge_Perm": [
+          "C6H6(GT)",
+          "NOx(GT)",
+          "PT08.S2(NMHC)",
+          "PT08.S4(NO2)",
+          "T"
+        ],
+        "Lasso_Perm": [
+          "C6H6(GT)",
+          "NOx(GT)",
+          "PT08.S2(NMHC)",
+          "PT08.S4(NO2)",
+          "T"
+        ],
+        "RandomForest_Perm": [
+          "C6H6(GT)",
+          "NO2(GT)",
+          "NOx(GT)",
+          "PT08.S1(CO)",
+          "PT08.S2(NMHC)"
+        ],
+        "XGBoost_Perm": [
+          "C6H6(GT)",
+          "NO2(GT)",
+          "NOx(GT)",
+          "PT08.S1(CO)",
+          "PT08.S2(NMHC)"
+        ],
+        "CatBoost_Perm": [
+          "C6H6(GT)",
+          "NOx(GT)",
+          "PT08.S1(CO)",
+          "PT08.S2(NMHC)",
+          "hour_sin"
+        ],
+        "ANN_Perm": [
+          "C6H6(GT)",
+          "NOx(GT)",
+          "PT08.S2(NMHC)",
+          "PT08.S4(NO2)",
+          "T"
+        ]
+      },
+      "core_all_5_families_shap_top5": [
+        "C6H6(GT)",
+        "NOx(GT)",
+        "PT08.S2(NMHC)"
+      ],
+      "nonlinear_4_families_shap_top5": [
+        "C6H6(GT)",
+        "NOx(GT)",
+        "PT08.S2(NMHC)"
+      ],
+      "consensus_top5": [
+        "PT08.S2(NMHC)",
+        "C6H6(GT)",
+        "NOx(GT)",
+        "PT08.S4(NO2)",
+        "PT08.S1(CO)"
+      ]
+    },
+    "consensus_top5": [
+      {
+        "Feature": "PT08.S2(NMHC)",
+        "Ortalama_Pay": 0.2234,
+        "Ortalama_Sira": 2.45,
+        "En_Iyi_5_Sayisi": 11
+      },
+      {
+        "Feature": "C6H6(GT)",
+        "Ortalama_Pay": 0.2175,
+        "Ortalama_Sira": 2.18,
+        "En_Iyi_5_Sayisi": 11
+      },
+      {
+        "Feature": "NOx(GT)",
+        "Ortalama_Pay": 0.2005,
+        "Ortalama_Sira": 2.18,
+        "En_Iyi_5_Sayisi": 11
+      },
+      {
+        "Feature": "PT08.S4(NO2)",
+        "Ortalama_Pay": 0.0917,
+        "Ortalama_Sira": 5.91,
+        "En_Iyi_5_Sayisi": 5
+      },
+      {
+        "Feature": "PT08.S1(CO)",
+        "Ortalama_Pay": 0.0595,
+        "Ortalama_Sira": 5.27,
+        "En_Iyi_5_Sayisi": 6
+      }
+    ]
+  }
+}

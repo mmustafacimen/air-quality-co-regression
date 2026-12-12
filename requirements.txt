@@ -1,0 +1,12 @@
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.8.0
+xgboost==3.2.0
+catboost==1.2.10
+optuna==5.1.0
+torch==2.8.0
+shap==0.51.0
+matplotlib==3.10.9
+seaborn==0.13.2
+pytest==9.2.0

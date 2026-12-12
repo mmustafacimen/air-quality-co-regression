@@ -1,0 +1,10 @@
+Model,Test_RMSE,CI_95_Alt,CI_95_Ust,Boot_Std,Not
+XGBoost_Opt,0.5227,0.4782,0.573,0.0236,Tek model tahmini uzerinden bootstrap.
+CatBoost_Opt,0.5472,0.5005,0.6011,0.0251,Tek model tahmini uzerinden bootstrap.
+RandomForest_Opt,0.5473,0.4898,0.6147,0.0325,Tek model tahmini uzerinden bootstrap.
+PyTorch_ANN_Opt_5seed_Ort,0.5545,0.5004,0.6143,0.0301,5 tohumun ortalama tahmini (ensemble) uzerinden hesaplanan RMSE; model_comparison_metrics.csv'deki 5 ayri tohum RMSE ortalamasindan matematiksel olarak farklidir.
+PyTorch_ANN_Opt_seed42,0.5785,0.5192,0.6427,0.0327,Tek model tahmini uzerinden bootstrap.
+Ridge_Regresyon_Opt,0.5832,0.5282,0.6432,0.0301,Tek model tahmini uzerinden bootstrap.
+OLS_Tam_17_Oznitelik,0.5832,0.5282,0.6432,0.0301,Tek model tahmini uzerinden bootstrap.
+Lasso_Regresyon_Opt,0.5833,0.5282,0.6436,0.0302,Tek model tahmini uzerinden bootstrap.
+OLS_VIF_Indirgenmis_13,0.6176,0.5368,0.7094,0.0468,Tek model tahmini uzerinden bootstrap.
