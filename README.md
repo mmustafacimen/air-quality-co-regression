@@ -20,7 +20,7 @@ Yapay Zeka dersi dönem projesi. UCI Air Quality veri setinde referans CO konsan
 | OLS / Ridge / Lasso | ≈ 0.583 | 0.8447 |
 
 En etkili öznitelikler: `C6H6(GT)`, `NOx(GT)`, `PT08.S2(NMHC)`.
-Ayrıntılı yorum için `docs/Yapay_Zeka_Projesi_Teknik_Rapor.pdf`.
+Ayrıntılı yorum ödevler kısmındaki PDF dosyasına eklendi.
 
 ## Klasör yapısı
 - `data/` ham veri (UCI Air Quality)
