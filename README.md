@@ -27,7 +27,7 @@ Ayrıntılı yorum ödevler kısmındaki PDF dosyasına eklendi.
 - `src/` modüler kaynak kod (veri, ön işleme, modeller, metrikler, hata analizi, açıklanabilirlik)
 - `tests/` tutarlılık testleri
 - `outputs/` tablolar, grafikler, `bulgular.json`, `run_log.txt`
-- `docs/` teknik rapor (PDF)
+
 
 ## Çalıştırma
 ```bash
